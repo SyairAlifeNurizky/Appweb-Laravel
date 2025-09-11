@@ -8,13 +8,15 @@ use Illuminate\Http\Request;
 class TodoController extends Controller
 {
     // Tampilkan semua todo
-    public function index() {
+    public function index()
+    {
         $todos = Todo::orderBy('created_at', 'desc')->get();
         return view('todolist', compact('todos'));
     }
 
     // Tambah todo baru
-    public function store(Request $request) {
+    public function store(Request $request)
+    {
         $request->validate([
             'task' => 'required|string|max:255',
             'due_date' => 'nullable|date',
@@ -29,17 +31,19 @@ class TodoController extends Controller
     }
 
     // Tandai selesai
-    public function done($id) {
+    public function done($id)
+    {
         $todo = Todo::findOrFail($id);
-        $todo->completed = true;
-        $todo->completed_at = now(); // waktu selesai
+        $todo->is_done = true; // gunakan is_done, bukan completed
         $todo->save();
 
         return redirect()->route('todos.index')->with('success', 'Tugas selesai!');
     }
 
+
     // Hapus todo
-    public function destroy(Todo $todo) {
+    public function destroy(Todo $todo)
+    {
         $todo->delete();
         return redirect()->route('todos.index')->with('success', 'Tugas dihapus!');
     }
